@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+
+        <div class="header">
+            <h1>Salary Predictor</h1>
+            <p>Estimate your expected salary based on your profile</p>
+        </div>
+
+        <form action="/predict" method="post">
+
+            <div class="form-group">
+                <label>Age</label>
+                <select name="age" required>
+                    <option value="">Select Age</option>
+                    {% for i in range(18, 61) %}
+                    <option value="{{ i }}">{{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Education Level</label>
+                <select name="education" required>
+                    <option value="">Select Education</option>
+                    <option value="Bachelor's">Bachelor's</option>
+                    <option value="Master's">Master's</option>
+                    <option value="PhD">PhD</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Years of Experience</label>
+                <select name="experience" required>
+                    <option value="">Select Experience</option>
+                    {% for i in range(0, 31) %}
+                    <option value="{{ i }}">{{ i }} years</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Predict Salary</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-box">
+            <p>{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
